@@ -10,6 +10,7 @@ import com.alemicode.pagination3.data.remote.UnsplashApi
 import com.alemicode.pagination3.model.UnsplashImage
 import com.alemicode.pagination3.model.UnsplashRemoteKeys
 import com.alemicode.pagination3.util.Constants.ITEMS_PER_PAGE
+import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalPagingApi::class)
 class UnsplashRemoteMediator(
@@ -24,6 +25,7 @@ class UnsplashRemoteMediator(
         state: PagingState<Int, UnsplashImage>,
     ): MediatorResult {
         return try {
+            delay(5000)
             val currentPage =
                 when (loadType) {
                     LoadType.REFRESH -> {

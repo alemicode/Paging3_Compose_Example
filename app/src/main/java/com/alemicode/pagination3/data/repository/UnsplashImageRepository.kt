@@ -5,6 +5,7 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import com.alemicode.pagination3.data.local.UnsplashDatabase
+import com.alemicode.pagination3.data.paging.SearchPagingSource
 import com.alemicode.pagination3.data.paging.UnsplashRemoteMediator
 import com.alemicode.pagination3.data.remote.UnsplashApi
 import com.alemicode.pagination3.model.UnsplashImage
@@ -23,5 +24,14 @@ class UnsplashImageRepository
                 config = PagingConfig(pageSize = 10),
                 remoteMediator = UnsplashRemoteMediator(unsplashApi, unsplashDatabase),
                 pagingSourceFactory = { unsplashDatabase.unsplashImageDao().getAllImages() },
+            ).flow
+
+
+        fun searchImages(query: String): Flow<PagingData<UnsplashImage>> =
+            Pager(
+                config = PagingConfig(pageSize = 10),
+                pagingSourceFactory = {
+                    SearchPagingSource(unsplashApi = unsplashApi, query = query)
+                },
             ).flow
     }

@@ -4,7 +4,6 @@ import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.alemicode.pagination3.util.Constants.UNSPLASH_IMAGE_TABLE
-import com.example.paging3demo.model.User
 import kotlinx.serialization.Serializable
 
 @Serializable

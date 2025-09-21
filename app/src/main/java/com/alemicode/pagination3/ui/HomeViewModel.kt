@@ -11,9 +11,9 @@ import jakarta.inject.Inject
 @ExperimentalPagingApi
 @HiltViewModel
 class HomeViewModel
-    @Inject
-    constructor(
-        repository: UnsplashImageRepository,
-    ) : ViewModel() {
-        val getAllImages = repository.getAllImages().cachedIn(viewModelScope)
-    }
+@Inject
+constructor(
+    repository: UnsplashImageRepository,
+) : ViewModel() {
+    val getAllImages = repository.getAllImages().cachedIn(viewModelScope)
+}

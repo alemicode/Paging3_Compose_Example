@@ -8,7 +8,7 @@ import retrofit2.http.Headers
 import retrofit2.http.Query
 
 interface UnsplashApi {
-    @Headers("Authorization: Client-ID ${BuildConfig.API_KEY}")
+    @Headers("Authorization: Client-ID K_9meeHje_CC7oR2kkBufGAmSOo1HS7XcJfG2wHIIhc")
     @GET("/photos")
     suspend fun getAllImages(
         @Query("page") page: Int,
