@@ -1,4 +1,4 @@
-package com.example.paging3demo.model
+package com.alemicode.pagination3.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

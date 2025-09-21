@@ -1,4 +1,4 @@
-package com.example.paging3demo.model
+package com.alemicode.pagination3.model
 
 import kotlinx.serialization.Serializable
 
